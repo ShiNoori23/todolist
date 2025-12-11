@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My To-Do List</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="title-area">
+                <h1>My To-Do List</h1>
+                <p class="subtitle">Plan your day, track your week.</p>
+            </div>
+            <div class="datetime-box">
+                <div id="currentDate" class="date-text"></div>
+                <div id="currentTime" class="time-text"></div>
+            </div>
+        </header>
+
+        <section class="controls">
+            <div class="input-section">
+                <input 
+                    type="text" 
+                    id="taskInput" 
+                    placeholder="Enter a new task..."
+                    autocomplete="off"
+                >
+            </div>
+
+            <div class="date-row">
+                <label for="dueDate">Due date (calendar):</label>
+                <input type="date" id="dueDate">
+                <button id="addBtn">Add</button>
+            </div>
+
+            <div class="filter-section">
+                <span class="filter-label">Show:</span>
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="today">Today</button>
+                <button class="filter-btn" data-filter="week">Last 7 Days</button>
+            </div>
+
+            <button id="undoBtn" class="undo-btn" disabled>
+                Undo last delete
+            </button>
+        </section>
+
+        <section class="task-section">
+            <ul id="taskList"></ul>
+        </section>
+
+        <section class="summary">
+            <p>
+                Total: <span id="totalCount">0</span> · 
+                Completed: <span id="completedCount">0</span>
+            </p>
+        </section>
+
+        <section class="history">
+            <div class="history-header">
+                <span class="history-title">Activity (Last 7 Days)</span>
+                <div class="history-search">
+                    <input type="date" id="historyDate">
+                    <button id="historySearchBtn">Go</button>
+                </div>
+            </div>
+            <ul id="historyList"></ul>
+        </section>
+
+        <section class="email-reminder">
+            <h3 class="email-title">Email reminder</h3>
+            <p class="email-text">
+                Choose a date in the calendar above, then click this button to open an email
+                with all tasks for that date. If no date is selected, it will use <strong>tomorrow</strong>.
+            </p>
+            <button id="emailDateBtn" class="email-btn">
+                Email tasks for selected date
+            </button>
+            <p class="email-note">
+                (The app prepares the email using your email program. It cannot send automatically.)
+            </p>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
